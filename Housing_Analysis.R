@@ -61,7 +61,7 @@ View(stats_table)
 # Graph 1
 plot1 <- ggplot(price_clean, aes(x = Date, y = Price)) +
   geom_line(color = "darkred", linewidth = 1) +
-  labs(title = "1. Adelaide Median House Price Trend", y = "Price ($'000)", x = "") +
+  labs(title = "Adelaide Median House Price Trend", y = "Price ($'000)", x = "") +
   theme_minimal()
 
 # Graph 2
@@ -91,7 +91,7 @@ plot2 <- ggplot(combined_df) +
   scale_color_manual(values = c("Quarterly Price Growth %" = "darkred")) +
   scale_fill_manual(values = c("Net Migration" = "steelblue")) +
   labs(
-    title = "2. The Housing Migration Paradox",
+    title = "The Housing Migration Paradox",
     subtitle = "Prices surged while borders were closed (red shading)",
     x = NULL,
     fill = NULL, 
@@ -109,17 +109,17 @@ plot3 <- ggplot(combined_df) +
   geom_line(aes(x = Date, y = Completions, color = "SA Supply"), linewidth = 1) +
   scale_fill_manual(values = c("Migrant Demand" = "steelblue")) +
   scale_color_manual(values = c("SA Supply" = "darkorange")) +
-  labs(title = "3. SA Housing Supply vs. Demand", y = "Houses", x = "", fill = "", color = "") +
+  labs(title = " SA Housing Supply vs. Demand", y = "Houses", x = "", fill = "", color = "") +
   theme_minimal() + theme(legend.position = "bottom")
 
 # Graph 4
 plot4 <- ggplot(combined_df, aes(x = Net_Migration, y = Price_Growth)) +
   geom_point(alpha = 0.5, color = "purple") +
   geom_smooth(method = "lm", color = "black", linetype = "dashed", se = FALSE) +
-  labs(title = "4. Migration vs. Price Growth",
+  labs(title = "Migration vs. Price Growth",
        x = "Net Migration (National)", y = "Price Growth %") +
   theme_minimal()
 
 #Final Display
-plot2
+plot4
 #grid.arrange(plot1, plot2, plot3, plot4, ncol = 2)
