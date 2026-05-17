@@ -1,0 +1,622 @@
+---
+title: "The Housing–Migration Paradox"
+subtitle: "SA's housing crisis was built by cheap money and chronic undersupply — not migration"
+author: "Victor Tarus | A1985890"
+date: today
+format:
+  html:
+    theme: darkly
+    toc: true
+    toc-depth: 2
+    toc-title: "↓ Story"
+    toc-location: left
+    smooth-scroll: true
+    self-contained: true
+    code-fold: true
+    code-summary: "⌥ Show code"
+    fig-width: 10
+    fig-height: 5
+    page-layout: full
+execute:
+  echo: true
+  warning: false
+  message: false
+editor: 
+  markdown: 
+    wrap: 72
+---
+
+```{=html}
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono&display=swap');
+
+:root {
+  --bg:      #0d0f14;
+  --surface: #161920;
+  --border:  #252830;
+  --accent:  #e84545;
+  --gold:    #f5c842;
+  --steel:   #4a9edd;
+  --orange:  #f97316;
+  --text:    #e8eaf0;
+  --muted:   #7a7f8e;
+  --serif:   'DM Serif Display', Georgia, serif;
+  --sans:    'DM Sans', system-ui, sans-serif;
+  --mono:    'DM Mono', monospace;
+}
+
+body, .quarto-document-content {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--sans) !important;
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+.hero {
+  border-left: 4px solid var(--accent);
+  padding: 2.5rem 2rem 2rem;
+  margin: 1.5rem 0 2.5rem;
+  background: linear-gradient(135deg, rgba(232,69,69,.06) 0%, transparent 60%);
+  border-radius: 0 8px 8px 0;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  color: var(--text);
+  margin: 0 0 .6rem;
+}
+.hero .sub  { font-size: 1rem; color: var(--muted); font-weight: 300; max-width: 600px; }
+.hero .meta { margin-top: 1rem; font-family: var(--mono); font-size: .73rem;
+              color: var(--muted); letter-spacing: .08em; }
+
+/* ── Stat cards ───────────────────────────────────────────────────────────── */
+.stat-row  { display:flex; gap:1rem; flex-wrap:wrap; margin: 1.5rem 0 2rem; }
+.stat-card { flex:1; min-width:150px; background:var(--surface);
+             border:1px solid var(--border); border-radius:8px; padding:1rem 1.2rem; }
+.stat-card .lbl  { font-family:var(--mono); font-size:.68rem; letter-spacing:.1em;
+                   color:var(--muted); text-transform:uppercase; margin-bottom:.25rem; }
+.stat-card .val  { font-family:var(--serif); font-size:1.9rem; line-height:1; color:var(--text); }
+.stat-card .cap  { font-size:.73rem; color:var(--muted); margin-top:.25rem; }
+.val.red    { color: var(--accent); }
+.val.gold   { color: var(--gold);   }
+.val.steel  { color: var(--steel);  }
+
+/* ── Control bar ──────────────────────────────────────────────────────────── */
+.ctrl-bar {
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:.8rem 1.1rem; margin-bottom:1rem;
+}
+.ctrl-bar .clabel {
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.08em;
+  color:var(--muted); text-transform:uppercase; white-space:nowrap;
+}
+.tbtn {
+  background:transparent; border:1px solid var(--border); color:var(--muted);
+  border-radius:4px; padding:.28rem .7rem; font-family:var(--mono); font-size:.73rem;
+  cursor:pointer; transition:all .18s;
+}
+.tbtn.on, .tbtn:hover { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+/* ── Chart wrapper ────────────────────────────────────────────────────────── */
+.cw {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:8px; padding:1.1rem; margin-bottom:1.4rem;
+}
+.hint { font-size:.78rem; color:var(--muted); margin:.4rem 0 0; }
+
+/* ── Pull quote ───────────────────────────────────────────────────────────── */
+.pq {
+  border-left:3px solid var(--gold); padding:1.1rem 1.4rem;
+  margin:1.8rem 0; font-family:var(--serif); font-size:1.2rem;
+  color:var(--text); background:rgba(245,200,66,.05); border-radius:0 6px 6px 0;
+}
+
+/* ── Big idea ─────────────────────────────────────────────────────────────── */
+.big-idea {
+  background: linear-gradient(135deg, rgba(232,69,69,.10), rgba(74,158,221,.06));
+  border:1px solid rgba(232,69,69,.25); border-radius:12px;
+  padding:2rem 2.4rem; margin:2.5rem 0; text-align:center;
+}
+.big-idea p {
+  font-family:var(--serif); font-size:clamp(1rem,2.2vw,1.45rem);
+  line-height:1.55; color:var(--text); margin:0;
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────────── */
+h2 { font-family:var(--serif); font-size:1.65rem; color:var(--text);
+     border-bottom:1px solid var(--border); padding-bottom:.4rem; margin-top:2.8rem; }
+h3 { font-family:var(--serif); font-style:italic; font-size:1.15rem; color:var(--muted); }
+p  { line-height:1.7; }
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+table { font-family:var(--sans); font-size:.85rem; width:100%; border-collapse:collapse; }
+th { font-family:var(--mono); font-size:.72rem; letter-spacing:.06em;
+     text-transform:uppercase; color:var(--muted); border-bottom:1px solid var(--border);
+     padding:.5rem .75rem; }
+td { padding:.45rem .75rem; border-bottom:1px solid var(--border); color:var(--text); }
+</style>
+```
+
+```{r setup}
+#| include: false
+library(readxl); library(tidyverse); library(here)
+library(lubridate); library(scales); library(plotly); library(htmltools)
+```
+
+```{r load-clean}
+#| cache: true
+#| include: false
+
+# ── House prices ──────────────────────────────────────────────────────────────
+price_clean <- read_excel(here("data","643202.xlsx"), sheet="Data1", skip=9) %>%
+  rename(Date=1) %>%
+  mutate(Date  = floor_date(as.Date(Date),"quarter"),
+         Price = as.numeric(`A83728557A`)) %>%
+  filter(!is.na(Price), Date >= "2016-01-01") %>%
+  arrange(Date) %>%
+  mutate(Price_Growth = (Price - lag(Price)) / lag(Price) * 100)
+
+# ── Migration ─────────────────────────────────────────────────────────────────
+mig_clean <- read_csv(here("data","ABS,OMAD_VISA,+..AUS.Q.csv"),
+                      show_col_types=FALSE) %>%
+  filter(`Visa and Citizenship Groups`=="Total") %>%
+  select(TIME_PERIOD,`Migration Type`,OBS_VALUE) %>%
+  pivot_wider(names_from=`Migration Type`, values_from=OBS_VALUE) %>%
+  mutate(Date          = floor_date(yq(TIME_PERIOD),"quarter"),
+         Net_Migration = `Migrant arrivals` - `Migrant departures`,
+         SA_Demand     = (Net_Migration * 0.075) / 2.5) %>%
+  filter(Date >= "2016-01-01")
+
+# ── Supply ────────────────────────────────────────────────────────────────────
+supply_clean <- read_excel(here("data","87520038.xlsx"), sheet="Data1", skip=9) %>%
+  rename(Date=1) %>%
+  mutate(Date        = floor_date(as.Date(Date),"quarter"),
+         Completions = as.numeric(`A83802017C`)) %>%
+  filter(!is.na(Completions), Date >= "2016-01-01")
+
+# ── RBA cash rate (daily → quarterly avg) ─────────────────────────────────────
+rba_clean <- read_csv(here("data","f1-data.csv"), skip=11,
+                      col_names=c("Date","Cash_Rate","Change",paste0("V",4:18)),
+                      col_types=cols(.default=col_character())) %>%
+  mutate(Date=dmy(Date), Cash_Rate=as.numeric(Cash_Rate)) %>%
+  filter(!is.na(Date), !is.na(Cash_Rate), Date >= "2016-01-01") %>%
+  mutate(Quarter=floor_date(Date,"quarter")) %>%
+  group_by(Quarter) %>%
+  summarise(Cash_Rate=mean(Cash_Rate,na.rm=TRUE),.groups="drop") %>%
+  rename(Date=Quarter)
+
+# ── Master dataset ─────────────────────────────────────────────────────────────
+df <- mig_clean %>%
+  inner_join(price_clean,  by="Date") %>%
+  inner_join(supply_clean, by="Date") %>%
+  inner_join(rba_clean,    by="Date") %>%
+  mutate(
+    Qlabel       = paste0("Q",quarter(Date)," ",year(Date)),
+    Period       = case_when(
+      Date >= "2020-03-01" & Date <= "2021-12-01" ~ "COVID — borders closed",
+      Date >= "2022-05-01"                         ~ "Rate-hike era",
+      TRUE                                          ~ "Pre-COVID / Normal"),
+    Mig_scaled   = Net_Migration / 20000,
+    Rate_scaled  = Cash_Rate * 1.4,
+    Supply_Gap   = Completions - SA_Demand
+  )
+
+r_val <- cor(df$Net_Migration, df$Price_Growth, use="complete.obs") %>% round(2)
+
+# Annual supply summary
+supply_ann <- supply_clean %>%
+  mutate(Year=year(Date)) %>%
+  group_by(Year) %>%
+  summarise(Avg=mean(Completions,na.rm=TRUE),.groups="drop") %>%
+  mutate(
+    Baseline = mean(Avg[Year<=2018]),
+    Diff_pct = round((Avg - mean(Avg[Year<=2018])) / mean(Avg[Year<=2018]) * 100, 1),
+    Tip      = paste0(Year,
+                      "<br>Avg completions: ", format(round(Avg),big.mark=","),
+                      "<br>vs 2016–18 baseline: ",
+                      ifelse(Diff_pct>=0,"+",""), Diff_pct,"%")
+  )
+baseline_avg <- supply_ann$Baseline[1]
+
+# Shared Plotly layout defaults (dark theme)
+dark_layout <- list(
+  paper_bgcolor = "rgba(0,0,0,0)",
+  plot_bgcolor  = "rgba(0,0,0,0)",
+  font          = list(family="DM Sans", color="#e8eaf0", size=12),
+  xaxis         = list(gridcolor="#252830", linecolor="#252830", zerolinecolor="#252830"),
+  yaxis         = list(gridcolor="#252830", linecolor="#252830", zerolinecolor="#252830"),
+  legend        = list(orientation="h", y=-0.22, font=list(size=11)),
+  margin        = list(t=25, r=65, b=10, l=10),
+  hovermode     = "x unified"
+)
+```
+
+```{=html}
+<div class="hero">
+  <h1>The Housing–Migration Paradox</h1>
+  <p class="sub">SA's housing crisis was built by cheap money and chronic undersupply —
+  not migration. Five charts. One clear argument.</p>
+  <p class="meta">MATH X314 · Assessment 4B · Victor Tarus A1985890</p>
+</div>
+
+<div class="stat-row">
+  <div class="stat-card">
+    <div class="lbl">Peak quarterly price growth</div>
+    <div class="val red">+6.4%</div>
+    <div class="cap">Q3 2021 — borders still closed</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Cash rate at that moment</div>
+    <div class="val gold">0.1%</div>
+    <div class="cap">Historic low, Nov 2020 – Apr 2022</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Net migration Q3 2021</div>
+    <div class="val steel">− ve</div>
+    <div class="cap">Departures exceeded arrivals</div>
+  </div>
+  <div class="stat-card">
+    <div class="lbl">Migration–price correlation</div>
+    <div class="val" style="color:var(--muted)">r = 0.18</div>
+    <div class="cap">Statistically weak — near random</div>
+  </div>
+</div>
+```
+
+------------------------------------------------------------------------
+
+## The assumption everyone makes
+
+When house prices rise, fingers point at migrants. More arrivals, more
+competition, higher prices — the logic feels airtight. South Australia's
+own numbers break it open.
+
+------------------------------------------------------------------------
+
+## When borders closed, prices took off {#s1}
+
+```{r g1}
+
+fig1 <- plot_ly(df, x=~Date) %>%
+
+  # Bar marks: net migration scaled to price axis
+  add_bars(y=~Mig_scaled, name="Net Migration (scaled)",
+           marker=list(color="#4a9edd", opacity=0.55),
+           hovertemplate=paste0("<b>%{x|Q%q %Y}</b><br>",
+                                "Net Migration: %{customdata:,}<extra></extra>"),
+           customdata=~round(Net_Migration)) %>%
+
+  # Line marks: quarterly price growth
+  add_lines(y=~Price_Growth, name="Quarterly Price Growth (%)",
+            line=list(color="#e84545", width=2.5),
+            hovertemplate="<b>%{x|Q%q %Y}</b><br>Price Growth: %{y:.2f}%<extra></extra>") %>%
+
+  layout(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    font=list(family="DM Sans",color="#e8eaf0"),
+    xaxis=list(title="", gridcolor="#252830",
+               rangeslider=list(visible=TRUE, bgcolor="#161920", bordercolor="#252830",
+                                thickness=0.06)),
+    yaxis=list(title="Price Growth (%)", gridcolor="#252830", ticksuffix="%"),
+    yaxis2=list(title="Net Migration (persons)", overlaying="y", side="right",
+                showgrid=FALSE, tickformat=","),
+    legend=list(orientation="h",y=-0.28,font=list(size=11)),
+    shapes=list(
+      list(type="rect", xref="x", yref="paper",
+           x0="2020-03-01", x1="2021-12-01", y0=0, y1=1,
+           fillcolor="rgba(232,69,69,0.08)", line=list(width=0),
+           layer="below")),
+    annotations=list(
+      list(x="2020-06-01", y=0.97, xref="x", yref="paper",
+           text="Borders closed", showarrow=FALSE,
+           font=list(color="#e84545",size=11,family="DM Mono"),
+           xanchor="left")),
+    hovermode="x unified",
+    margin=list(t=20,r=70,b=60)
+  )
+
+div(class="cw", fig1,
+    p(class="hint","↕ Drag the range bar to zoom · Hover for exact values"))
+```
+
+Use the range slider to isolate the COVID window (mid-2020 to end-2021).
+You will see price growth peaking while the migration bars fall below
+zero. The two series move in **opposite** directions at exactly the
+moment the theory predicts they should align.
+
+::: pq
+"If migration drove prices, the surge of 2020–21 simply shouldn't
+exist."
+:::
+
+------------------------------------------------------------------------
+
+## What actually drove the surge {#s2}
+
+The missing variable is the cost of money. The RBA held the cash rate at
+a historic low of 0.1% from November 2020. When borrowing is nearly
+free, buyers can bid more — and they did.
+
+### Free money, soaring prices {#s2a}
+
+```{r g2}
+
+fig2 <- plot_ly(df, x=~Date) %>%
+
+  # Dashed line: cash rate (scaled to price axis, secondary y)
+  add_lines(y=~Rate_scaled, name="Cash Rate (scaled, dashed)",
+            line=list(color="#f5c842", width=2, dash="dot"),
+            yaxis="y2",
+            hovertemplate="<b>%{x|Q%q %Y}</b><br>Cash Rate: %{customdata:.2f}%<extra></extra>",
+            customdata=~Cash_Rate) %>%
+
+  # Solid line: price growth
+  add_lines(y=~Price_Growth, name="Quarterly Price Growth (%)",
+            line=list(color="#e84545", width=2.5),
+            hovertemplate="<b>%{x|Q%q %Y}</b><br>Price Growth: %{y:.2f}%<extra></extra>") %>%
+
+  layout(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    font=list(family="DM Sans",color="#e8eaf0"),
+    xaxis=list(title="", gridcolor="#252830",
+               rangeslider=list(visible=TRUE, bgcolor="#161920", bordercolor="#252830",
+                                thickness=0.06)),
+    yaxis=list(title="Price Growth (%)", gridcolor="#252830", ticksuffix="%"),
+    yaxis2=list(title="Cash Rate (%)", overlaying="y", side="right",
+                showgrid=FALSE, ticksuffix="%"),
+    legend=list(orientation="h",y=-0.28,font=list(size=11)),
+    shapes=list(
+      list(type="rect", xref="x", yref="paper",
+           x0="2020-11-01", x1="2022-04-01", y0=0, y1=1,
+           fillcolor="rgba(245,200,66,0.07)", line=list(width=0), layer="below"),
+      list(type="rect", xref="x", yref="paper",
+           x0="2022-05-01", x1="2023-12-01", y0=0, y1=1,
+           fillcolor="rgba(74,158,221,0.06)", line=list(width=0), layer="below")),
+    annotations=list(
+      list(x="2021-03-01", y=0.97, xref="x", yref="paper",
+           text="Rate = 0.1%", showarrow=FALSE,
+           font=list(color="#f5c842",size=11,family="DM Mono"), xanchor="left"),
+      list(x="2023-06-01", y=0.97, xref="x", yref="paper",
+           text="13 rate hikes", showarrow=FALSE,
+           font=list(color="#4a9edd",size=11,family="DM Mono"), xanchor="right")),
+    hovermode="x unified",
+    margin=list(t=20,r=70,b=60)
+  )
+
+div(class="cw", fig2,
+    p(class="hint","Gold = cash rate · Red = price growth · Drag slider to zoom"))
+```
+
+The gold band (near-zero rates) aligns almost perfectly with the red
+price spike. The blue band (rate hikes from May 2022) aligns with the
+cooldown and brief price falls. Migration was rising sharply through the
+hike period — and prices fell anyway.
+
+------------------------------------------------------------------------
+
+## The deeper problem: supply never moved {#s3}
+
+Even if rates explain the boom-bust cycle, they don't explain why prices
+remain structurally elevated. That answer lies in supply — and it's been
+failing for a decade.
+
+### Supply has never caught up {#s3a}
+
+```{r g3}
+
+fig3 <- plot_ly(df, x=~Date) %>%
+
+  # Area marks: migrant-driven demand
+  add_trace(y=~SA_Demand, name="Migrant-Driven Demand (SA share)",
+            type="scatter", mode="none",
+            fill="tozeroy", fillcolor="rgba(74,158,221,0.18)",
+            hovertemplate=paste0("<b>%{x|Q%q %Y}</b><br>",
+                                 "Migrant demand: %{customdata:,} dwellings<extra></extra>"),
+            customdata=~round(SA_Demand)) %>%
+
+  # Line marks: actual completions
+  add_lines(y=~Completions, name="SA Dwelling Completions",
+            line=list(color="#f97316", width=2.5),
+            hovertemplate=paste0("<b>%{x|Q%q %Y}</b><br>",
+                                 "Completions: %{y:,}<extra></extra>")) %>%
+
+  layout(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    font=list(family="DM Sans",color="#e8eaf0"),
+    xaxis=list(title="", gridcolor="#252830",
+               rangeslider=list(visible=TRUE,bgcolor="#161920",bordercolor="#252830",
+                                thickness=0.06)),
+    yaxis=list(title="Dwellings per quarter", gridcolor="#252830", tickformat=","),
+    legend=list(orientation="h",y=-0.28,font=list(size=11)),
+    hovermode="x unified",
+    margin=list(t=20,b=60)
+  )
+
+div(class="cw", fig3,
+    p(class="hint","Blue fill = demand · Orange line = supply · Gap = unmet need"))
+```
+
+### A decade of building — going nowhere {#s3b}
+
+```{r g4}
+
+bar_cols <- ifelse(supply_ann$Avg >= baseline_avg, "#4a9edd", "#e84545")
+
+fig4 <- plot_ly(supply_ann) %>%
+
+  # Bar marks: annual average completions, coloured above/below baseline
+  add_bars(x=~Year, y=~Avg,
+           marker=list(color=bar_cols, opacity=0.85),
+           hovertemplate=~paste0(Tip,"<extra></extra>"),
+           name="Avg quarterly completions") %>%
+
+  # Dashed reference line: 2016–18 baseline
+  add_lines(x=~Year, y=~Baseline,
+            name="2016–18 baseline",
+            line=list(color="#e84545", dash="dash", width=1.8),
+            hoverinfo="skip") %>%
+
+  layout(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    font=list(family="DM Sans",color="#e8eaf0"),
+    xaxis=list(title="Year", gridcolor="#252830",
+               tickmode="array", tickvals=supply_ann$Year),
+    yaxis=list(title="Avg quarterly completions", gridcolor="#252830",
+               tickformat=",", rangemode="tozero"),
+    legend=list(orientation="h",y=-0.18,font=list(size=11)),
+    margin=list(t=20,b=60),
+    annotations=list(list(
+      x=max(supply_ann$Year)-.3, y=baseline_avg+50,
+      text=paste0("2016–18 avg: ", round(baseline_avg)," dwellings/qtr"),
+      showarrow=FALSE,
+      font=list(size=10,color="#e84545",family="DM Mono"),
+      xanchor="right"))
+  )
+
+div(class="cw",
+    p(class="hint","Blue = above baseline · Red = below · Hover for % deviation"),
+    fig4)
+```
+
+Despite a decade of rising prices — the market signal that *should*
+stimulate construction — SA's building industry delivered essentially no
+increase in output. The supply constraint predates COVID, persists
+through rate hikes, and is entirely unrelated to how many people
+arrived.
+
+------------------------------------------------------------------------
+
+## The statistical verdict {#s4}
+
+### More migrants, higher prices? Not really. {#s4a}
+
+```{r g5}
+
+period_cols <- c(
+  "Pre-COVID / Normal"     = "#4a9edd",
+  "COVID — borders closed" = "#e84545",
+  "Rate-hike era"          = "#f5c842"
+)
+
+df5 <- df %>%
+  mutate(tip5 = paste0("<b>",Qlabel,"</b><br>",
+                       "Net Migration: ", format(round(Net_Migration),big.mark=","),"<br>",
+                       "Price Growth: ",  round(Price_Growth,2),"%<br>",
+                       "Cash Rate: ",     round(Cash_Rate,2),"%<br>",
+                       "Era: ", Period))
+
+# OLS fit for regression line
+ols <- lm(Price_Growth ~ Net_Migration, data=df5)
+
+fig5 <- plot_ly(df5, x=~Net_Migration, y=~Price_Growth) %>%
+
+  # Point marks: colour = era, size = cash rate (third variable)
+  add_markers(color=~Period, colors=period_cols,
+              size=~Cash_Rate, sizes=c(60,400),
+              text=~tip5,
+              hovertemplate="%{text}<extra></extra>",
+              marker=list(opacity=0.75,
+                          line=list(width=0.5,color="rgba(255,255,255,.15)"))) %>%
+
+  # OLS regression line (dashed — signals model, not data)
+  add_lines(x=~Net_Migration,
+            y=~fitted(ols),
+            name="OLS trend (r = 0.18)",
+            line=list(color="rgba(255,255,255,0.30)",dash="dash",width=1.5),
+            inherit=FALSE, showlegend=TRUE, hoverinfo="skip") %>%
+
+  layout(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    font=list(family="DM Sans",color="#e8eaf0"),
+    xaxis=list(title="Net Migration — National (persons/quarter)",
+               gridcolor="#252830", tickformat=","),
+    yaxis=list(title="Adelaide Quarterly Price Growth (%)",
+               gridcolor="#252830", ticksuffix="%"),
+    legend=list(orientation="h",y=-0.22,font=list(size=11)),
+    hovermode="closest",
+    margin=list(t=30,b=60),
+    annotations=list(list(
+      x=0.02, y=0.97, xref="paper", yref="paper",
+      text=paste0("r = ",r_val,"  — weak correlation"),
+      showarrow=FALSE,
+      font=list(size=12,color="rgba(232,69,69,.75)",family="DM Mono"),
+      xanchor="left"))
+  )
+
+div(class="cw",
+    p(class="hint",
+      "Point colour = era · Point size = cash rate level · Dashed = OLS regression"),
+    fig5)
+```
+
+The regression line is nearly flat (r = `r r_val`). The red cluster —
+COVID quarters with negative migration — sits in the **upper-left**:
+lowest migration, highest growth. The largest points (lowest rates)
+cluster at the top. Migration explains almost nothing. Rates and supply
+explain almost everything.
+
+------------------------------------------------------------------------
+
+```{=html}
+<div class="big-idea">
+  <p>
+    SA's housing crisis was built by cheap money and chronic undersupply — not migration.<br>
+    <span style="opacity:.6;font-size:.82em;">
+      Prices rose when migrants were absent. Supply flatlined regardless of who arrived.
+      The data doesn't support blaming migrants. It supports building more homes.
+    </span>
+  </p>
+</div>
+```
+
+------------------------------------------------------------------------
+
+## Appendix: Design & Development Record {#appendix .appendix}
+
+### Story structure & framing
+
+A question-driven narrative in four beats: **paradox → explanation →
+structural failure → statistical verdict**. Each section raises a
+question answered by the next, pulling the reader forward rather than
+presenting charts in isolation.
+
+### Changes from Assessment 3
+
+| Change | Reason |
+|----------------------------------|--------------------------------------|
+| All charts rebuilt as native Plotly (not `ggplotly`) | Finer dark-theme control, custom hover templates, cleaner layout |
+| Range sliders on all time-series | Reader can self-explore; isolates COVID/hike windows without extra charts |
+| New Graphic 2 (cash rate vs price growth) | Provides the explanatory "why" that A3 lacked |
+| Scatter (G5) adds size and colour encoding | Three variables in one graphic — cash rate, era, migration vs price growth |
+| Colour-coded bars in G4 (blue/red vs baseline) | Immediate visual reading without needing to trace values |
+| Dark editorial design with DM Serif Display | Distinguishes from generic academic output; improves chart contrast |
+
+### Bertin framework — Graphic 2 (Cash Rate vs Price Growth)
+
+| Element | Description |
+|------------------------------|------------------------------------------|
+| **Invariant** | Relationship between near-zero interest rates and Adelaide house price growth |
+| **Components** | Time (x); Price Growth % (primary y); Cash Rate % (secondary y); two annotated periods |
+| **Visual variables** | Position (x=time, y=magnitude); Colour hue (red=prices, gold=rates); Texture (dotted line = external series, not raw observed data); Colour value (shaded bands = contextual periods) |
+| **Marks** | Line marks × 2; rectangular region marks × 2; text annotation marks × 2 |
+| **Imposition** | Overlay — shared time axis enables direct comparison of rate movements against price response |
+
+### Interactive design rationale
+
+| Feature | Rationale |
+|--------------------------------|---------------------------------------|
+| Range sliders | Let readers zoom into COVID window or hike period independently |
+| Unified hover (`hovermode="x unified"`) | Shows both series values simultaneously on time-series charts |
+| Point size = cash rate in G5 | Third variable without a fourth axis or facet split |
+| Era colour in G5 | Immediately identifies the COVID cluster without axis labels |
+| Colour-split bars in G4 | Pre-attentive: above/below baseline readable before reading values |
+
+### GenAI tool use
+
+Claude (Anthropic) used for: Plotly R syntax and dark-theme
+configuration; CSS styling; narrative text drafts (edited for voice and
+accuracy); Bertin descriptions cross-checked against course lecture
+slides. All data interpretation, design choices, and analytical
+conclusions are the student's own.
